@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Public Voice · Darby Desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fcf8ef;color:#35292b;font:16px/1.55 system-ui,sans-serif;overflow-wrap:anywhere}
+main,header{max-width:1140px;padding:0 28px;margin:auto}header,.row,.buttons{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding-block:22px;border-bottom:1px solid #cfc6b7}header b{font:700 24px Georgia,serif}header em{color:#993921}
+button,input,select,textarea{appearance:auto;background:#fffefa;color:inherit;padding:9px 12px;border:1px solid #b8a993;border-radius:6px;font:inherit;min-height:44px;max-width:100%;min-width:0}select,button{cursor:pointer}button:hover{border-color:#9e3c24}button{font-weight:600;font-size:14px}#save{color:#fffaf2;background:#873622}button:disabled{opacity:.5}input,textarea,select{display:block;width:100%;margin-top:4px;font-weight:400;font-size:16px}label{min-width:0;font-weight:600;font-size:14px}:focus-visible{outline:3px solid #247273;outline-offset:3px}
+h1{font:normal clamp(36px,5vw,62px)/1.1 Georgia,serif;letter-spacing:-.035em;max-width:900px;margin:14px 0}.over{font-size:13px;color:#89351c;font-weight:bold;letter-spacing:.055em}.intro{margin:34px 0 22px}.intro p{margin:6px 0}.aside{color:#6a5d55;font-size:14px}.toolbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:12px;margin:18px 0}
+#status{font-size:14px;color:#675046}#error{color:#973019;font-weight:600}#error:empty{display:none}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:22px;margin:16px 0 25px}#pile{max-height:67vh;overflow:auto;padding:5px}#pile button{width:100%;text-align:left;display:block;padding:14px;border-radius:0;border:0;border-bottom:1px solid #d6ccbc;background:none}#pile button:hover{background:#f0e9d9}#pile button[aria-pressed=true]{background:#f4ddc9;box-shadow:inset 4px 0 #9d4124}#pile p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-weight:400;margin:5px 0}small{font-size:13px;color:#665343}article{background:white;align-self:start;padding:24px;border:1px solid #ded7cb;border-radius:12px}blockquote{margin:15px 0 8px;font:normal 24px/1.3 Georgia,serif;white-space:pre-wrap}h2{font-size:16px;margin:20px 0 8px}.reply{padding:14px;background:#e5f1ea;border-left:3px solid #33705a;margin:9px 0}.reply p{margin:4px 0;white-space:pre-wrap}.review{border-top:1px dashed #c4b8aa;margin-top:20px;padding-top:16px}.review label{display:block;margin-bottom:12px}.review button{background:#31594f;color:white}footer{padding:18px 0 36px;border-top:1px solid #cfc6b7}textarea{resize:vertical}.warn{color:#8f3216}
+@media(max-width:730px){.toolbar,.layout{grid-template-columns:1fr}header,main{padding-inline:14px}.intro{margin-top:18px}#pile{max-height:32vh}article{padding:16px}blockquote{font-size:21px}.buttons{gap:6px}}
+</style><script defer src="review.js"></script><script defer src="hearing.js"></script></head>
+<body><header><b>Darby Desk <em>/ Public Voice</em></b><div class="buttons"><button id="demo">Example</button><button id="open">Open packet</button><input type="file" hidden accept=".json" id="file" style="display:none"><button id="save">Save JSON ↓</button></div></header>
+<main><section class="intro"><div id="context" class="over"></div><h1 id="proposal"></h1><p id="source" class="aside"></p>
+<p id="caption">Read each comment beside the responses linked in the record. A link alone cannot establish that a concern was resolved.</p></section>
+<div class="toolbar">
+<label>Issue<select id="topic"></select></label>
+<label>Show<select id="filter"><option value="">All comments</option><option value="gap">No linked response</option><option value="unread">Unread</option><option value="checked">Checked</option><option value="follow-up">Follow-up</option></select></label>
+<label>Search the record<input id="query" type="search" placeholder="Words or reference"></label></div>
+<p role="alert" id="error"></p><p role="status" id="status"></p>
+<div class="layout"><section id="pile" aria-label="Comment list"></section><article id="detail" aria-label="Compare the comment and response"></article></div>
+<footer class="aside">Counts describe the imported record only. Comments are not votes or a representative sample. Remove names and contact details before importing. Keep review notes in this tab or save the packet before leaving.</footer>
+</main></body></html>
